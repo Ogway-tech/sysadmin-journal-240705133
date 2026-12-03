@@ -1,0 +1,80 @@
+   69  sudo head -3 /etc/shadow
+   70  sudo groupadd music
+   71  getent group music
+   72  sudo usermod -a -G music $(whoami)
+   73  ls
+   74  nano minggu-01
+   75  getent group music
+   76  id
+   77  sudo mkdir -p /usr/local/share/Music
+   78  sudo chown :music /usr/local/share/Music
+   79  ls -ld /usr/local/share/Music
+   80  sudo chmod 770 /usr/local/share/Music
+   81  ls -ld /usr/local/share/Music
+   82  sudo chmod g+s /usr/local/share/Music
+   83  ls -ld /usr/local/share/Music
+   84  touch /usr/local/share/Music/coba.mp3
+   85  exit
+   86  id
+   87  umask
+   88  cd ~/sysadmin-journal-240705133
+   89  umask
+   90  touch /usr/local/share/Music/lagu_baru.mp3
+   91  ls -l /usr/local/share/Music/lagu_baru.mp3
+   92  sudo groupadd research
+   93  sudo useradd -m master
+   94  sudo useradd -m project4
+   95  sudo usermod -a -G research master
+   96  sudo usermod -a -G research project4
+   97  sudo mkdir -p /usr/local/share/Research
+   98  sudo chown :research /usr/local/share/Research
+   99  sudo chmod 2770 /usr/local/share/Research
+  100  ls -ld /usr/local/share/Research
+  101  sudo -u master bash -c 'umask 0002 && touch /usr/local/share/Research/uji.txt'
+  102  sudo -u project4 bash -c 'echo "Tes edit oleh project4" >> /usr/local/share/Research/uji.txt'
+  103  sudo -u akuntan2 rm /opt/SecureDocs/laporan_jan.txt
+  104  cat /usr/local/share/Research/uji.txt
+  105  sudo cat /usr/local/share/Research/uji.txt
+  106  cd /tmp
+  107  umask 0022 && touch f1 && mkdir d1
+  108  umask 0027 && touch f2 && mkdir d2
+  109  umask 0077 && touch f3 && mkdir d3
+  110  ls -ld f1 f2 f3 d1 d2 d3
+  111  umask 0002
+  112  rm -rf f1 f2 f3 d1 d2 d3
+  113  cd ~/sysadmin-journal-240705133
+  114  sudo groupadd finance
+  115  sudo useradd -m -G finance akuntan1
+  116  sudo useradd -m -G finance akuntan2
+  117  sudo mkdir -p /opt/SecureDocs
+  118  sudo chown :finance /opt/SecureDocs
+  119  sudo chmod 3770 /opt/SecureDocs
+  120  ls -ld /opt/SecureDocs
+  121  sudo -u akuntan1 bash -c 'umask 0002 && touch /opt/SecureDocs/laporan_jan.txt'
+  122  sudo -u akuntan2 bash -c 'echo "Revisi akuntan2" >> /opt/SecureDocs/laporan_jan.txt'
+  123  ls -l /opt/SecureDocs/laporan_jan.txt
+  124  sudo ls -l /opt/SecureDocs/laporan_jan.txt
+  125  sudo chmod g+w /opt/SecureDocs/laporan_jan.txt
+  126  sudo -u akuntan2 bash -c 'echo "Revisi akuntan2" >> /opt/SecureDocs/laporan_jan.txt'
+  127  sudo usermod -a -G finance akuntan2
+  128  sudo -u akuntan2 -g finance bash -c 'echo "Revisi akuntan2" >> /opt/SecureDocs/laporan_jan.txt'
+  129  sudo usermod -a -G finance akuntan2
+  130  sudo chmod 664 /opt/SecureDocs/laporan_jan.txt
+  131  sudo -u akuntan2 bash -c 'echo "Revisi akuntan2" >> /opt/SecureDocs/laporan_jan.txt'
+  132  sudo chmod g+w /opt/SecureDocs/laporan_jan.txt
+  133  sudo su - akuntan2 -c 'echo "Revisi akuntan2" >> /opt/SecureDocs/laporan_jan.txt'
+  134  sudo su - akuntan2 -c 'echo "Revisi akuntan2" | sudo -u akuntan2 tee -a /opt/SecureDocs/laporan_jan.txt'
+  135  sudo su - akuntan2 -c 'echo "Revisi akuntan2" | tee -a /opt/SecureDocs/laporan_jan.txt'
+  136  ls -ld /opt/SecureDocs
+  137  sudo chgrp finance /opt/SecureDocs
+  138  sudo chmod 770 /opt/SecureDocs
+  139  id akuntan2
+  140  ls -ld /opt/SecureDocs
+  141  id akuntan2
+  142  sudo chgrp finance /opt/SecureDocs
+  143  sudo chmod 770 /opt/SecureDocs
+  144  sudo -u akuntan2 bash -c 'echo "Revisi akuntan2" >> /opt/SecureDocs/laporan_jan.txt'
+  145  sudo cat /opt/SecureDocs/laporan_jan.txt
+  146  sudo -u akuntan2 bash -c 'echo "Revisi akuntan2" >> /opt/SecureDocs/laporan_jan.txt'
+  147  sudo cat /opt/SecureDocs/laporan_jan.txt
+  148  history | tail -n 80 > minggu-02/command-log.txt

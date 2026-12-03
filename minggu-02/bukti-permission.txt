@@ -1,0 +1,7 @@
+drwxrws--- 2 root finance  4096 Dec  3 20:46 /opt/SecureDocs
+drwxrws--- 2 root music    4096 Dec  3 20:40 /usr/local/share/Music
+drwxrws--- 2 root research 4096 Dec  3 20:41 /usr/local/share/Research
+
+music:x:1001:ubuntu
+research:x:1002:master,project4
+finance:x:1005:akuntan1,akuntan2
