@@ -1,0 +1,29 @@
+ Static hostname: sysadmin-lab1
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: d60d681f26a54e6eab428d71718ea05f
+         Boot ID: d7ff5a432e164f1b8c301565bcf980b1
+  Virtualization: oracle
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 7.0.0-44-generic
+    Architecture: x86-64
+ Hardware Vendor: innotek GmbH
+  Hardware Model: VirtualBox
+Hardware Version: 1.2
+Firmware Version: VirtualBox
+   Firmware Date: Fri 2006-12-01
+    Firmware Age: 20y 2d
+
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+loop0    7:0    0 66.8M  1 loop /snap/core24/1643
+loop1    7:1    0  1.5M  1 loop /snap/hwctl/123
+loop2    7:2    0 50.1M  1 loop /snap/snapd/27710
+sda      8:0    0   25G  0 disk 
+├─sda1   8:1    0    1M  0 part 
+└─sda2   8:2    0   25G  0 part /
+sr0     11:0    1 1024M  1 rom  
+
+
+
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe35:7561/64 fe80::a00:27ff:fe35:7561/64 
