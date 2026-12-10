@@ -1,0 +1,11 @@
+﻿PS> ping -n 3 192.168.56.20
+
+Pinging 192.168.56.20 with 32 bytes of data:
+Reply from 192.168.56.20: bytes=32 time=9ms TTL=64
+Reply from 192.168.56.20: bytes=32 time=2ms TTL=64
+Reply from 192.168.56.20: bytes=32 time=4ms TTL=64
+
+Ping statistics for 192.168.56.20:
+    Packets: Sent = 3, Received = 3, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 2ms, Maximum = 9ms, Average = 5ms

@@ -1,0 +1,11 @@
+
+$ nft add rule inet filter input icmp type echo-request counter drop 
+
+$ nft -a list chain inet filter input 
+table inet filter {
+	chain input { # handle 1
+		type filter hook input priority filter; policy accept;
+		tcp dport 22 counter packets 567 bytes 91631 accept # handle 2
+		icmp type echo-request counter packets 0 bytes 0 drop # handle 4
+	}
+}

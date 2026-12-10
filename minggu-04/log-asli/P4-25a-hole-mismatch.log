@@ -1,0 +1,6 @@
+﻿PS> curl.exe --noproxy '*' --max-time 7 http://127.0.0.1:8080
+curl: (7) Failed to connect to 127.0.0.1:8080 after 0 ms: Could not connect to server
+HTTP 000; waktu 0.001359 detik
+Exit code: 7
+
+Koneksi HTTP gagal pada pengujian ini.

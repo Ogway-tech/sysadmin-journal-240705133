@@ -1,0 +1,8 @@
+State         Recv-Q        Send-Q               Local Address:Port                Peer Address:Port        Process                                   
+LISTEN        0             5                          0.0.0.0:8080                     0.0.0.0:*            users:(("python3",pid=1528,fd=3))        
+table inet filter {
+	chain input { # handle 1
+		type filter hook input priority filter; policy accept;
+		tcp dport 22 counter packets 482 bytes 78748 accept # handle 2
+	}
+}

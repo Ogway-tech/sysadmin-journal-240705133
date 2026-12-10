@@ -1,0 +1,17 @@
+
+$ cd /tmp
+$ python3 -m http.server 8080 --bind 0.0.0.0
+Running as unit: praktikum4-http.service; invocation ID: eb11136356dc461e9c5223b504aee051
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+
+$ head -n 5 /home/ubuntu/.local/state/praktikum34/http-local.html 
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style type="text/css">
+
+$ ss -ltnp sport\ =\ :8080 
+State         Recv-Q        Send-Q               Local Address:Port                Peer Address:Port        Process                                   
+LISTEN        0             5                          0.0.0.0:8080                     0.0.0.0:*            users:(("python3",pid=1528,fd=3))        

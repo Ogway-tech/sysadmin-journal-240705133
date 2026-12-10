@@ -1,0 +1,4 @@
+$ systemctl reboot
+Uji apakah IP sementara hilang setelah boot berikutnya.
+Running timer as unit: praktikum4-reboot.timer
+Will run service as unit: praktikum4-reboot.service

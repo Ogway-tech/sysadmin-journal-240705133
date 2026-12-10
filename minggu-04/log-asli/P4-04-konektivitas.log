@@ -1,0 +1,30 @@
+
+$ ping -c 3 -W 2 10.0.2.2 
+PING 10.0.2.2 (10.0.2.2) 56(84) bytes of data.
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=64 time=0.774 ms
+64 bytes from 10.0.2.2: icmp_seq=2 ttl=64 time=4.41 ms
+64 bytes from 10.0.2.2: icmp_seq=3 ttl=64 time=2.36 ms
+
+--- 10.0.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 0.774/2.517/4.414/1.489 ms
+
+$ ping -c 3 -W 2 8.8.8.8 
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=63 time=7.92 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=63 time=8.89 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=63 time=7.96 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 7.918/8.254/8.886/0.446 ms
+
+$ timeout 12 tracepath -n 8.8.8.8
+ 1?: [LOCALHOST]                      pmtu 1500
+ 1:  10.0.2.2                                              5.858ms 
+ 1:  10.0.2.2                                              5.150ms 
+ 2:  no reply
+ 3:  no reply
+ 4:  no reply
+
+Tracepath dibatasi 12 detik; no reply dapat terjadi pada hop NAT.

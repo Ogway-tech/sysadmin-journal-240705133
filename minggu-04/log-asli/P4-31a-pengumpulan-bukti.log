@@ -1,0 +1,5 @@
+total 16
+-rw-r--r-- 1 ubuntu ubuntu 2496 Dec 10 21:25 bukti-jaringan.txt
+-rw-r--r-- 1 ubuntu ubuntu 2067 Dec 10 21:25 command-log.txt
+-rw-r--r-- 1 ubuntu ubuntu 4036 Dec 10 21:25 decision-log.md
+drwxr-xr-x 2 ubuntu ubuntu 4096 Dec 10 21:25 log-asli

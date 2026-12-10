@@ -1,0 +1,8 @@
+Ulang pengujian drop TCP 8080 untuk bukti browser.
+table inet filter {
+	chain input { # handle 1
+		type filter hook input priority filter; policy accept;
+		tcp dport 22 counter packets 1063 bytes 172587 accept # handle 2
+		tcp dport 8080 counter packets 0 bytes 0 drop # handle 5
+	}
+}

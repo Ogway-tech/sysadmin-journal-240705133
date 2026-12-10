@@ -1,0 +1,12 @@
+﻿PS> curl.exe --noproxy '*' --max-time 7 http://127.0.0.1:8080
+HTTP 200; waktu 0.025560 detik
+Exit code: 0
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style type="text/css">
+:root {
+color-scheme: light dark;
+}

@@ -1,0 +1,21 @@
+﻿PS> VBoxManage list hostonlyifs
+Name:            VirtualBox Host-Only Ethernet Adapter
+GUID:            fde5cf3e-dba6-47bf-90c4-0944e4453aa1
+DHCP:            Disabled
+IPAddress:       192.168.56.1
+NetworkMask:     255.255.255.0
+IPV6Address:     fe80::d251:dbd5:32cf:15c9
+IPV6NetworkMaskPrefixLength: 64
+HardwareAddress: 0a:00:27:00:00:15
+MediumType:      Ethernet
+Wireless:        No
+Status:          Up
+VBoxNetworkName: HostInterfaceNetworking-VirtualBox Host-Only Ethernet Adapter
+
+
+PS> VBoxManage showvminfo ubuntu (bagian adapter)
+nic1="nat"
+Forwarding(0)="ssh,tcp,127.0.0.1,2222,,22"
+hostonlyadapter2="VirtualBox Host-Only Ethernet Adapter"
+nic2="hostonly"
+CurrentSnapshotName="P4-sebelum-jaringan"

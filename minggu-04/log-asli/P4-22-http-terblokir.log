@@ -1,0 +1,6 @@
+﻿PS> curl.exe --noproxy '*' --max-time 7 http://127.0.0.1:8080
+curl: (28) Operation timed out after 7000 milliseconds with 0 bytes received
+HTTP 000; waktu 7.000969 detik
+Exit code: 28
+
+Koneksi HTTP gagal pada pengujian ini.

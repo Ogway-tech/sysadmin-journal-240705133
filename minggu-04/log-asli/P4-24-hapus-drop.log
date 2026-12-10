@@ -1,0 +1,10 @@
+
+$ nft delete rule inet filter input handle 3 
+
+$ nft -a list chain inet filter input 
+table inet filter {
+	chain input { # handle 1
+		type filter hook input priority filter; policy accept;
+		tcp dport 22 counter packets 264 bytes 42867 accept # handle 2
+	}
+}

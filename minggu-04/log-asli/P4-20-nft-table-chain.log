@@ -1,0 +1,16 @@
+
+$ nft list ruleset 
+
+$ nft add table inet filter 
+
+$ nft add\ chain\ inet\ filter\ input\ \{\ type\ filter\ hook\ input\ priority\ 0\;\ policy\ accept\;\ \} 
+
+$ nft add rule inet filter input tcp dport 22 counter accept 
+
+$ nft list ruleset 
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 22 counter packets 1 bytes 40 accept
+	}
+}

@@ -1,0 +1,67 @@
+Perintah terekam pada pelaksanaan praktikum minggu 04.
+Tanda $ pada log-asli menunjukkan perintah yang benar-benar dijalankan.
+PS> VBoxManage showvminfo ubuntu (bagian adapter)
+$ date -Is 
+$ ip -br link 
+$ ip -br a 
+$ ip route 
+$ resolvectl status 
+$ ping -c 3 -W 2 10.0.2.2 
+$ ping -c 3 -W 2 8.8.8.8 
+$ timeout 12 tracepath -n 8.8.8.8
+$ ss -tulpn 
+$ ifconfig
+$ netstat -tulpn
+$ ip addr add 192.168.56.20/24 dev enp0s8 
+$ ip link set enp0s8 up 
+$ ip -br a 
+$ ip route 
+$ uptime 
+$ ip -br a 
+$ systemctl reboot
+$ ls -l /etc/netplan/ 
+$ cat /etc/netplan/00-installer-config.yaml 
+$ cat /etc/netplan/60-hostonly.yaml 
+$ chmod 600 /etc/netplan/60-hostonly.yaml 
+$ ls -l /etc/netplan/60-hostonly.yaml 
+$ netplan generate 
+$ netplan try --timeout 90
+$ ip -br a 
+$ ip route 
+$ ping -c 2 -W 2 192.168.56.1 
+$ getent ahostsv4 github.com 
+$ ip -br a 
+$ ip route 
+$ ping -c 2 -W 2 192.168.56.1 
+PS> ssh ubuntu@192.168.56.10
+$ cd /tmp
+$ python3 -m http.server 8080 --bind 0.0.0.0
+$ head -n 5 /home/ubuntu/.local/state/praktikum34/http-local.html 
+$ ss -ltnp sport\ =\ :8080 
+$ nft list ruleset 
+$ nft add table inet filter 
+$ nft add\ chain\ inet\ filter\ input\ \{\ type\ filter\ hook\ input\ priority\ 0\;\ policy\ accept\;\ \} 
+$ nft add rule inet filter input tcp dport 22 counter accept 
+$ nft list ruleset 
+$ nft add rule inet filter input tcp dport 8080 counter drop 
+$ nft -a list chain inet filter input 
+$ nft -a list chain inet filter input 
+$ nft delete rule inet filter input handle 5 
+$ nft -a list chain inet filter input 
+$ nft delete rule inet filter input handle 3 
+$ nft -a list chain inet filter input 
+$ nft add rule inet filter input icmp type echo-request counter drop 
+$ nft -a list chain inet filter input 
+$ nft delete rule inet filter input handle 4 
+$ nft -a list chain inet filter input 
+$ iptables --version 
+$ iptables -t filter -A INPUT -p tcp --dport 8080 -j DROP 
+$ iptables -L INPUT -n -v --line-numbers 
+$ nft list ruleset 
+$ iptables -D INPUT -p tcp --dport 8080 -j DROP 
+$ iptables -L INPUT -n -v --line-numbers 
+$ nft flush ruleset 
+$ systemctl stop praktikum4-http.service 
+$ nft list ruleset 
+$ ip -br a 
+$ ip route 

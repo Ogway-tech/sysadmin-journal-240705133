@@ -1,0 +1,13 @@
+$ netplan try --timeout 90
+Do you want to keep these settings?
+
+
+Press ENTER before the timeout to accept the new configuration
+
+
+Changes will revert in 90 secondsChanges will revert in 89 secondsChanges will revert in 88 secondsChanges will revert in 87 secondsChanges will revert in 86 secondsChanges will revert in 85 secondsChanges will revert in 84 secondsChanges will revert in 83 secondsChanges will revert in 82 secondsChanges will revert in 81 secondsChanges will revert in 80 secondsChanges will revert in 79 secondsChanges will revert in 78 secondsChanges will revert in 77 secondsChanges will revert in 76 secondsChanges will revert in 75 secondsChanges will revert in 74 secondsChanges will revert in 73 secondsChanges will revert in 72 secondsChanges will revert in 71 secondsChanges will revert in 70 secondsChanges will revert in 69 secondsChanges will revert in 68 secondsChanges will revert in 67 secondsChanges will revert in 66 secondsChanges will revert in 65 secondsChanges will revert in 64 secondsChanges will revert in 63 secondsChanges will revert in 62 secondsChanges will revert in 61 secondsChanges will revert in 60 secondsChanges will revert in 59 secondsChanges will revert in 58 secondsChanges will revert in 57 secondsChanges will revert in 56 secondsChanges will revert in 55 secondsChanges will revert in 54 secondsChanges will revert in 53 secondsChanges will revert in 52 secondsChanges will revert in 51 secondsChanges will revert in 50 secondsChanges will revert in 49 secondsChanges will revert in 48 secondsChanges will revert in 47 secondsChanges will revert in 46 secondsChanges will revert in 45 secondsChanges will revert in 44 secondsChanges will revert in 43 secondsChanges will revert in 42 secondsChanges will revert in 41 secondsChanges will revert in 40 secondsChanges will revert in 39 secondsChanges will revert in 38 secondsChanges will revert in 37 secondsChanges will revert in 36 secondsChanges will revert in 35 secondsChanges will revert in 34 secondsChanges will revert in 33 secondsChanges will revert in 32 secondsChanges will revert in 31 secondsChanges will revert in 30 secondsChanges will revert in 29 secondsChanges will revert in 28 secondsChanges will revert in 27 secondsChanges will revert in 26 secondsChanges will revert in 25 secondsChanges will revert in 24 secondsChanges will revert in 23 secondsChanges will revert in 22 seconds
+[Host memverifikasi ping dan SSH sebelum menerima konfigurasi]
+
+Configuration accepted.
+
+netplan try exit=0; accepted=True

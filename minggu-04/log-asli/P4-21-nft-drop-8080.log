@@ -1,0 +1,11 @@
+
+$ nft add rule inet filter input tcp dport 8080 counter drop 
+
+$ nft -a list chain inet filter input 
+table inet filter {
+	chain input { # handle 1
+		type filter hook input priority filter; policy accept;
+		tcp dport 22 counter packets 73 bytes 11659 accept # handle 2
+		tcp dport 8080 counter packets 0 bytes 0 drop # handle 3
+	}
+}

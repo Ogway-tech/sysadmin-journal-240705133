@@ -1,0 +1,24 @@
+
+$ iptables --version 
+iptables v1.8.11 (nf_tables)
+
+$ iptables -t filter -A INPUT -p tcp --dport 8080 -j DROP 
+
+$ iptables -L INPUT -n -v --line-numbers 
+Chain INPUT (policy ACCEPT 1 packets, 40 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:8080
+
+$ nft list ruleset 
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 22 counter packets 792 bytes 127872 accept
+	}
+}
+table ip filter {
+	chain INPUT {
+		type filter hook input priority filter; policy accept;
+		tcp dport 8080 counter packets 0 bytes 0 drop
+	}
+}

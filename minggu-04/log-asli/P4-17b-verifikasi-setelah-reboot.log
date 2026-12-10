@@ -1,0 +1,20 @@
+ 21:13:12 up 2 min,  1 user,  load average: 6.81, 2.81, 1.04
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe20:d833/64 fe80::a00:27ff:fe20:d833/64 
+enp0s8           UP             192.168.56.10/24 fe80::a00:27ff:fef3:c275/64 
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+1.1.1.1 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+8.8.8.8 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+192.168.11.1 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+TARGET SOURCE                  FSTYPE OPTIONS
+/var   /dev/mapper/vg_data-var ext4   rw,relatime
+TARGET    SOURCE                         FSTYPE OPTIONS
+/mnt/data /dev/mapper/vg_data-lv_storage ext4   rw,relatime
+TARGET       SOURCE                         FSTYPE OPTIONS
+/mnt/project /dev/mapper/vg_data-lv_project ext4   rw,relatime
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.

@@ -1,0 +1,7 @@
+
+$ chmod 600 /etc/netplan/60-hostonly.yaml 
+
+$ ls -l /etc/netplan/60-hostonly.yaml 
+-rw------- 1 root root 110 Dec 10 21:04 /etc/netplan/60-hostonly.yaml
+
+$ netplan generate 

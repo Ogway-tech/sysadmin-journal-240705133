@@ -1,0 +1,8 @@
+table inet filter {
+	chain input { # handle 1
+		type filter hook input priority filter; policy accept;
+		tcp dport 22 counter packets 1342 bytes 222559 accept # handle 2
+		tcp dport 8080 counter packets 14 bytes 616 drop # handle 5
+	}
+}
+Aturan drop tetap aktif selama pengujian browser dan curl.

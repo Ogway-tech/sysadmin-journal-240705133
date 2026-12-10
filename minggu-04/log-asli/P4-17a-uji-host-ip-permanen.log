@@ -1,0 +1,19 @@
+﻿PS> ping -n 3 192.168.56.10
+
+Pinging 192.168.56.10 with 32 bytes of data:
+Reply from 192.168.56.10: bytes=32 time=3ms TTL=64
+Reply from 192.168.56.10: bytes=32 time=2ms TTL=64
+Reply from 192.168.56.10: bytes=32 time=2ms TTL=64
+
+Ping statistics for 192.168.56.10:
+    Packets: Sent = 3, Received = 3, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 2ms, Maximum = 3ms, Average = 2ms
+
+PS> ssh ubuntu@192.168.56.10
+ubuntu
+ubuntu
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe20:d833/64 fe80::a00:27ff:fe20:d833/64 
+enp0s8           UP             192.168.56.10/24 fe80::a00:27ff:fef3:c275/64 
+ 21:09:30 up 9 min,  1 user,  load average: 0.94, 1.41, 1.00
