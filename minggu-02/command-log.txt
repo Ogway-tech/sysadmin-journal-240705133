@@ -1,0 +1,80 @@
+   55  git add .
+   56  git commit -m "Minggu 1: lingkungan VM + decision log awal"
+   57  git push -u origin main
+   58  mkdir -p minggu-02
+   59  ls
+   60  whoami
+   61  id
+   62  group
+   63  groups
+   64  head -3 /etc/passwd
+   65  tail -3 /etc/passwd
+   66  getent passwd labuser
+   67  getent group sudo
+   68  ls -l /etc/passwd /etc/shadow
+   69  sudo head -3 /etc/shadow
+   70  sudo groupadd music
+   71  getent group music
+   72  sudo usermod -a -G music $(whoami)
+   73  getent group music
+   74  id
+   75  sudo mkdir -p /usr/local/share/Music
+   76  sudo chown :music /usr/local/share/Music
+   77  sudo chmod 770 /usr/local/share/Music
+   78  sudo chmod g+s /usr/local/share/Music
+   79  ls -ld /usr/local/share/Music
+   80  touch /usr/local/share/Music/coba.mp3
+   81  exit
+   82  id
+   83  umask
+   84  touch /usr/local/share/Music/lagu_baru.mp3
+   85  ls -l /usr/local/share/Music/lagu_baru.mp3
+   86  sudo groupadd research
+   87  sudo useradd -m -s /bin/bash master
+   88  sudo useradd -m -s /bin/bash project4
+   89  sudo usermod -a -G research master
+   90  sudo usermod -a -G research project4
+   91  getent group research
+   92  sudo mkdir -p /usr/local/share/Research
+   93  sudo chown :research /usr/local/share/Research
+   94  sudo chmod 2770 /usr/local/share/Research
+   95  ls -ld /usr/local/share/Research
+   96  sudo -u master bash -c 'umask 0002; echo "Data awal oleh master" > /usr/local/share/Research/riset.txt'
+   97  sudo -u project4 bash -c 'echo "Tambahan data oleh project4" >> /usr/local/share/Research/riset.txt'
+   98  sudo cat /usr/local/share/Research/riset.txt
+   99  sudo ls -l /usr/local/share/Research/riset.txt
+  100  cd /tmp
+  101  umask 0022
+  102  touch f1
+  103  mkdir d1
+  104  umask 0027
+  105  touch f2
+  106  mkdir d2
+  107  umask 0077
+  108  touch f3
+  109  mkdir d3
+  110  ls -ld f1 f2 f3 d1 d2 d3
+  111  umask 0002
+  112  rm -rf f1 f2 f3 d1 d2 d3
+  113  sudo groupadd finance
+  114  sudo useradd -m -s /bin/bash akuntan1
+  115  sudo useradd -m -s /bin/bash akuntan2
+  116  sudo usermod -a -G finance akuntan1
+  117  sudo usermod -a -G finance akuntan2
+  118  getent group finance
+  119  sudo mkdir -p /opt/SecureDocs
+  120  sudo chown :finance /opt/SecureDoc
+  121  ls -la /opt
+  122  sudo mkdir -p /opt/SecureDoc
+  123  getent group finance
+  124  sudo groupadd finance
+  125  sudo chown :finance /opt/SecureDoc
+  126  sudo chown :finance /opt/SecureDocs
+  127  sudo chmod 3770 /opt/SecureDocs
+  128  ls -ld /opt/SecureDocs
+  129  sudo -u akuntan1 bash -c 'umask 0002; echo "Laporan Keuangan Q1" > /opt/SecureDocs/laporan_q1.txt'
+  130  sudo -u akuntan2 rm /opt/SecureDocs/laporan_q1.txt
+  131  cd sysadmin-journal-240705133
+  132  cd ~
+  133  cd sysadmin-journal-240705133
+  134  history | tail -n 80 > minggu-02/command-log.txt
