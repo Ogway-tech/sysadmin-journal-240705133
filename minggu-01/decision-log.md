@@ -1,11 +1,6 @@
-{
-hostnamectl
-echo
-lsblk
-echo
-sudo vgs
-echo
-sudo lvs
-echo
-ip -br a
-} > minggu-01/bukti-lingkungan.txt
+- Permasalahan praktikum.
+- Keputusan penggunaan Ubuntu Server.
+- Alokasi RAM, CPU, dan disk.
+- Konfigurasi NAT dan Port Forwarding.
+- Penggunaan LVM.
+- Snapshot.
