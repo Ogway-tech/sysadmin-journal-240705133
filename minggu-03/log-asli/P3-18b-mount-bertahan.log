@@ -1,0 +1,11 @@
+NAME                  SIZE TYPE FSTYPE      MOUNTPOINTS
+sda                    25G disk             
+├─sda1                  1M part             
+└─sda2                 25G part ext4        /
+sdb                  10.1G disk LVM2_member 
+├─vg_data-lv_storage    2G lvm  ext4        /mnt/data
+├─vg_data-var           5G lvm  ext4        /var
+└─vg_data-lv_project  1.5G lvm  ext4        /mnt/project
+sr0                  1024M rom              
+Success, no errors or warnings detected
+/mnt/project/bukti-resize.txt: OK

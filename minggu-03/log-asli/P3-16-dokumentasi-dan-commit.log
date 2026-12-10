@@ -1,0 +1,45 @@
+?? minggu-03/
+total 16
+-rw-r--r-- 1 ubuntu ubuntu 2934 Dec 10 20:49 bukti-lvm.txt
+-rw-r--r-- 1 ubuntu ubuntu 2840 Dec 10 20:49 command-log.txt
+-rw-r--r-- 1 ubuntu ubuntu 3313 Dec 10 20:49 decision-log.md
+drwxr-xr-x 2 ubuntu ubuntu 4096 Dec 10 20:49 log-asli
+ minggu-03/bukti-lvm.txt                                | 58 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ minggu-03/command-log.txt                              | 80 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ minggu-03/decision-log.md                              | 29 +++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-02-kondisi-awal.log              | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-03-verifikasi-pv-vg.log          | 15 +++++++++++++++
+ minggu-03/log-asli/P3-04-storage-uji-tulis.log         | 14 ++++++++++++++
+ minggu-03/log-asli/P3-05-detail-lvm.log                | 65 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-06-audit-var.log                 | 29 +++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-07-format-dan-salin-var.log      | 58 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-07c-salin-akhir-konsisten.log    | 36 ++++++++++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-08-pengalihan-var.log            | 14 ++++++++++++++
+ minggu-03/log-asli/P3-09-validasi-fstab-var.log        | 31 +++++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-11-verifikasi-setelah-reboot.log | 38 ++++++++++++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-12-pembersihan-cadangan.log      | 12 ++++++++++++
+ minggu-03/log-asli/P3-13-fstab-data.log                | 30 ++++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-14-project-1GiB.log              | 29 +++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-15-project-resize.log            | 36 ++++++++++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-16a-pengumpulan-bukti.log        |  0
+ 18 files changed, 622 insertions(+)
+[main 1ed463e] Minggu 3: LVM, migrasi /var, decision log
+ 18 files changed, 622 insertions(+)
+ create mode 100644 minggu-03/bukti-lvm.txt
+ create mode 100644 minggu-03/command-log.txt
+ create mode 100644 minggu-03/decision-log.md
+ create mode 100644 minggu-03/log-asli/P3-02-kondisi-awal.log
+ create mode 100644 minggu-03/log-asli/P3-03-verifikasi-pv-vg.log
+ create mode 100644 minggu-03/log-asli/P3-04-storage-uji-tulis.log
+ create mode 100644 minggu-03/log-asli/P3-05-detail-lvm.log
+ create mode 100644 minggu-03/log-asli/P3-06-audit-var.log
+ create mode 100644 minggu-03/log-asli/P3-07-format-dan-salin-var.log
+ create mode 100644 minggu-03/log-asli/P3-07c-salin-akhir-konsisten.log
+ create mode 100644 minggu-03/log-asli/P3-08-pengalihan-var.log
+ create mode 100644 minggu-03/log-asli/P3-09-validasi-fstab-var.log
+ create mode 100644 minggu-03/log-asli/P3-11-verifikasi-setelah-reboot.log
+ create mode 100644 minggu-03/log-asli/P3-12-pembersihan-cadangan.log
+ create mode 100644 minggu-03/log-asli/P3-13-fstab-data.log
+ create mode 100644 minggu-03/log-asli/P3-14-project-1GiB.log
+ create mode 100644 minggu-03/log-asli/P3-15-project-resize.log
+ create mode 100644 minggu-03/log-asli/P3-16a-pengumpulan-bukti.log

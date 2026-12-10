@@ -1,0 +1,23 @@
+﻿PS> VBoxManage showvminfo ubuntu --machinereadable (bagian storage)
+name="ubuntu"
+storagecontrollername0="IDE"
+storagecontrollername1="SATA"
+"SATA-0-0"="C:\\Users\\SN_MP\\VirtualBox VMs\\ubuntu\\ubuntu\\Snapshots\\{b9d5d15b-63ab-4fec-ac3f-7aa62cd78ab9}.vdi"
+"SATA-1-0"="none"
+"SATA-2-0"="C:\\Users\\SN_MP\\VirtualBox VMs\\ubuntu\\ubuntu\\Snapshots\\{2801266c-b09d-4c83-ae22-b3f59d01d725}.vdi"
+CurrentSnapshotName="P3-lanjutan-sebelum-migrasi"
+
+PS> VBoxManage showmediuminfo disk ubuntu_1.vdi
+UUID:           33eda4de-c235-4ecc-b7f3-1cf9b723ba10
+Parent UUID:    base
+State:          locked read
+Type:           normal (base)
+Location:       C:\Users\SN_MP\VirtualBox VMs\ubuntu\ubuntu\ubuntu_1.vdi
+Storage format: VDI
+Format variant: dynamic default
+Capacity:       10342 MBytes
+Size on disk:   33 MBytes
+Encryption:     disabled
+Property:       AllocationBlockSize=1048576
+In use by VMs:  ubuntu (UUID: 5edc2f36-9bfb-437f-b275-b5abdd8b427b) [P3-lanjutan-sebelum-migrasi (UUID: 29aeffca-2e2c-4298-909c-e89efefbd62d)]
+Child UUIDs:    2801266c-b09d-4c83-ae22-b3f59d01d725

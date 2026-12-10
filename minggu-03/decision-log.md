@@ -24,6 +24,8 @@ Root VM menggunakan partisi ext4 biasa `/dev/sda2`, sehingga VG `ubuntu-vg` pada
 
 AI membantu pemeriksaan kondisi, pelaksanaan perintah, dokumentasi, dan pengambilan tangkapan layar. Perintah dari referensi disesuaikan dengan keluaran aktual. Risiko utama adalah menyalin nama VG yang tidak tersedia, menginisialisasi ulang disk yang sudah berisi data, serta menghapus `/new_var` ketika masih terpasang. Pemeriksaan eksplisit dan snapshot tambahan digunakan sebelum perubahan.
 
+Log awal mencatat kesalahan opsi tambahan `wipefs -o TYPE`; opsi itu berarti offset, sehingga diperbaiki menjadi `--output TYPE` pada skrip pendukung. Pemeriksaan `wipefs -n` yang dijalankan sebelumnya sudah menunjukkan LV kosong. Log asli dipertahankan agar proses dapat ditinjau. Setelah reboot, jurnal juga memuat penolakan AppArmor pada utilitas `who`; hasil ini dicatat apa adanya dan tidak dinyatakan sebagai jurnal yang sepenuhnya bebas peringatan. Pemeriksaan layanan gagal tetap menunjukkan nol unit dan `dpkg --audit` tidak mengeluarkan masalah.
+
 ## 4. Bukti dan batas dokumentasi
 
 `bukti-lvm.txt`, `command-log.txt`, dan log keluaran asli memuat hasil pelaksanaan. Tangkapan layar diambil dari layar VM yang menampilkan keluaran aktual; beberapa layar menampilkan kembali log asli agar hasil yang panjang dapat dibaca. Bukti PV/VG/storage yang telah dikerjakan pengguna adalah verifikasi ulang, bukan rekonstruksi pembuatan awal. Kendala DNS pada contoh PDF tidak dibuat secara sengaja bila tidak terjadi di VM ini.

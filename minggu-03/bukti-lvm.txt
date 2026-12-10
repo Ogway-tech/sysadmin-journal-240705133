@@ -1,9 +1,9 @@
-2026-12-10T20:49:14+00:00
+2026-12-10T21:30:11+00:00
  Static hostname: ubuntu
        Icon name: computer-vm
          Chassis: vm 🖴
       Machine ID: c04b3c555a6940cb84f9b34f78435834
-         Boot ID: 632198f704c848e2831406c8dc80dce4
+         Boot ID: cf24d68d3b31448a8d0cf1e625086c8a
     Product UUID: 362fdc5e-fb9b-7f43-b275-b5abdd8b427b
   Virtualization: oracle
 Operating System: Ubuntu 26.04.1 LTS
@@ -41,7 +41,7 @@ TARGET       SOURCE                         FSTYPE OPTIONS
 /mnt/project /dev/mapper/vg_data-lv_project ext4   rw,relatime
 Filesystem                     Type  Size  Used Avail Use% Mounted on
 /dev/sda2                      ext4   25G  3.0G   21G  13% /
-/dev/mapper/vg_data-var        ext4  4.9G  583M  4.1G  13% /var
+/dev/mapper/vg_data-var        ext4  4.9G  590M  4.0G  13% /var
 /dev/mapper/vg_data-lv_storage ext4  2.0G  540K  1.8G   1% /mnt/data
 /dev/mapper/vg_data-lv_project ext4  1.5G  284K  1.4G   1% /mnt/project
 # /etc/fstab: static file system information.

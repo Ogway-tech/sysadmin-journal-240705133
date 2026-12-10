@@ -1,0 +1,5 @@
+total 16
+-rw-r--r-- 1 ubuntu ubuntu 2934 Dec 10 20:49 bukti-lvm.txt
+-rw-r--r-- 1 ubuntu ubuntu 2840 Dec 10 20:49 command-log.txt
+-rw-r--r-- 1 ubuntu ubuntu 3313 Dec 10 20:49 decision-log.md
+drwxr-xr-x 2 ubuntu ubuntu 4096 Dec 10 20:49 log-asli

@@ -1,5 +1,6 @@
 Perintah terekam pada pelaksanaan praktikum minggu 03.
 Tanda $ pada log-asli menunjukkan perintah yang benar-benar dijalankan.
+PS> VBoxManage showmediuminfo disk ubuntu_1.vdi
 $ date -Is 
 $ hostnamectl 
 $ lsblk -e 7 -o NAME\,SIZE\,TYPE\,FSTYPE\,MOUNTPOINTS 
@@ -24,11 +25,6 @@ $ vgs
 $ lvs -o lv_name\,vg_name\,lv_size\,lv_path 
 $ wipefs -n /dev/vg_data/var 
 $ command -v rsync 
-$ mkfs.ext4 /dev/vg_data/var 
-$ mkdir /new_var 
-$ mount /dev/vg_data/var /new_var 
-$ rsync -aHAXx --numeric-ids --stats /var/ /new_var/ 
-$ ls -la /new_var 
 $ systemctl stop apt-daily-upgrade.timer apt-daily.timer dpkg-db-backup.timer e2scrub_all.timer fstrim.timer fwupd-refresh.timer logrotate.timer man-db.timer motd-news.timer sysstat-collect.timer sysstat-rotate.timer sysstat-summary.timer systemd-tmpfiles-clean.timer update-notifier-download.timer update-notifier-motd.timer xfs_scrub_all.timer 
 $ systemctl stop apt-daily.service apt-daily-upgrade.service 
 $ systemctl stop cron rsyslog snapd.socket snapd.service fwupd.service chrony.service unattended-upgrades.service 
@@ -36,6 +32,11 @@ $ journalctl --sync
 $ journalctl --relinquish-var 
 $ rsync -aHAXx --numeric-ids --delete --exclude=/lost+found --stats /var/ /new_var/ 
 $ rsync -aHAXxnic --numeric-ids --delete --exclude=/lost+found /var/ /new_var/ 
+$ mkfs.ext4 /dev/vg_data/var 
+$ mkdir /new_var 
+$ mount /dev/vg_data/var /new_var 
+$ rsync -aHAXx --numeric-ids --stats /var/ /new_var/ 
+$ ls -la /new_var 
 $ mv /var /old_var 
 $ mkdir /var 
 $ mount --bind /new_var /var 
