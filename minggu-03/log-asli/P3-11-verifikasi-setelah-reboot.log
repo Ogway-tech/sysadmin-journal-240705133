@@ -1,0 +1,38 @@
+
+$ uptime 
+ 20:45:15 up 10 min,  2 users,  load average: 0.65, 0.91, 0.77
+
+$ findmnt /var 
+TARGET SOURCE                  FSTYPE OPTIONS
+/var   /dev/mapper/vg_data-var ext4   rw,relatime
+
+$ df -hT / /var 
+Filesystem              Type  Size  Used Avail Use% Mounted on
+/dev/sda2               ext4   25G  3.6G   20G  16% /
+/dev/mapper/vg_data-var ext4  4.9G  583M  4.1G  13% /var
+
+$ journalctl -b -n 8 --no-pager 
+Dec 10 20:45:12 ubuntu kernel: audit: type=1400 audit(1796935512.581:201): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=1452 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 10 20:45:12 ubuntu kernel: audit: type=1400 audit(1796935512.581:202): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=1452 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 10 20:45:12 ubuntu kernel: audit: type=1400 audit(1796935512.581:203): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=1452 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 10 20:45:12 ubuntu kernel: audit: type=1400 audit(1796935512.581:204): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=1452 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 10 20:45:12 ubuntu kernel: audit: type=1400 audit(1796935512.581:205): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=1452 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 10 20:45:12 ubuntu kernel: audit: type=1400 audit(1796935512.581:206): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=1452 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 10 20:45:12 ubuntu kernel: audit: type=1400 audit(1796935512.581:207): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=1452 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 10 20:45:12 ubuntu kernel: audit: type=1400 audit(1796935512.581:208): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=1452 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+
+$ systemctl --failed --no-pager 
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+$ systemctl is-active ssh systemd-journald rsyslog cron snapd 
+active
+active
+active
+active
+active
+
+$ test -s /var/lib/dpkg/status 
+
+$ dpkg --audit 

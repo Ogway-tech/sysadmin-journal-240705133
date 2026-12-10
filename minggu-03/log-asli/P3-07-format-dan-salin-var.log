@@ -1,0 +1,58 @@
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+
+$ mkfs.ext4 /dev/vg_data/var 
+mke2fs 1.47.2 (1-Jan-2025)
+Creating filesystem with 1310720 4k blocks and 327680 inodes
+Filesystem UUID: 59309923-9ad6-482e-aa44-88da83180133
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736
+
+Allocating group tables:  0/40     done                            
+Writing inode tables:  0/40     done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:  0/40     done
+
+
+$ mkdir /new_var 
+
+$ mount /dev/vg_data/var /new_var 
+
+$ rsync -aHAXx --numeric-ids --stats /var/ /new_var/ 
+
+Number of files: 4,543 (reg: 4,103, dir: 401, link: 38, special: 1)
+Number of created files: 4,542 (reg: 4,103, dir: 400, link: 38, special: 1)
+Number of deleted files: 0
+Number of regular files transferred: 4,099
+Total file size: 720,307,832 bytes
+Total transferred file size: 594,566,593 bytes
+Literal data: 594,566,593 bytes
+Number of 4 KiB logical blocks touched: 148,254
+Matched data: 0 bytes
+File list size: 65,526
+File list generation time: 0.005 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 595,046,300
+Total bytes received: 79,987
+
+sent 595,046,300 bytes  received 79,987 bytes  8,949,267.47 bytes/sec
+total size is 720,307,832  speedup is 1.21
+
+$ ls -la /new_var 
+total 72
+drwxr-xr-x 14 root root    4096 Dec  9 16:19 .
+drwxr-xr-x 21 root root    4096 Dec 10 20:24 ..
+-rw-r--r--  1 root root     255 Aug 26 04:45 .updated
+drwxr-xr-x  2 root root    4096 Dec 10 16:16 backups
+drwxr-xr-x 15 root root    4096 Dec  9 16:58 cache
+drwxrwxrwt  2 root root    4096 Dec  9 16:19 crash
+drwxr-xr-x 48 root root    4096 Dec 10 16:17 lib
+drwxr-xr-x  2 root root    4096 Apr 20  2026 local
+lrwxrwxrwx  1 root root       9 Aug 26 04:45 lock -> /run/lock
+drwxrwxr-x 11 root syslog  4096 Dec 10 10:36 log
+drwx------  2 root root   16384 Dec 10 20:24 lost+found
+drwxrwsr-x  2 root mail    4096 Aug 26 04:45 mail
+drwxr-xr-x  2 root root    4096 Aug 26 04:45 opt
+lrwxrwxrwx  1 root root       4 Aug 26 04:45 run -> /run
+drwxr-xr-x  5 root root    4096 Aug 26 04:47 snap
+drwxr-xr-x  4 root root    4096 Aug 26 05:01 spool
+drwxrwxrwt  8 root root    4096 Dec 10 20:13 tmp

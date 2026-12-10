@@ -1,0 +1,29 @@
+
+$ lvcreate -L 1G -n lv_project vg_data 
+  Logical volume "lv_project" created.
+
+$ mkfs.ext4 /dev/vg_data/lv_project 
+mke2fs 1.47.2 (1-Jan-2025)
+Creating filesystem with 262144 4k blocks and 65536 inodes
+Filesystem UUID: 48b95d2c-96a1-48b3-8cda-a9f40c2a6869
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376
+
+Allocating group tables: 0/8   done                            
+Writing inode tables: 0/8   done                            
+Creating journal (8192 blocks): done
+Writing superblocks and filesystem accounting information: 0/8   done
+
+
+$ mkdir -p /mnt/project 
+
+$ mount /dev/vg_data/lv_project /mnt/project 
+
+$ sh -c printf\ \"Bukti\ data\ tetap\ utuh\ saat\ online\ resize\\n\"\ \>\ /mnt/project/bukti-resize.txt 
+
+$ sha256sum /mnt/project/bukti-resize.txt 
+cb153a434bae101a189e7d9ae6c71b2c1b7d6c09af5f20f6509ce30944766bea  /mnt/project/bukti-resize.txt
+
+$ df -hT /mnt/project 
+Filesystem                     Type  Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_project ext4  974M  284K  906M   1% /mnt/project

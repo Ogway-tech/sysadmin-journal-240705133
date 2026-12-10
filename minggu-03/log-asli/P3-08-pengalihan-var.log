@@ -1,0 +1,14 @@
+
+$ mv /var /old_var 
+
+$ mkdir /var 
+
+$ mount --bind /new_var /var 
+
+$ findmnt /var 
+TARGET SOURCE                  FSTYPE OPTIONS
+/var   /dev/mapper/vg_data-var ext4   rw,relatime
+
+$ df -hT /var 
+Filesystem              Type  Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-var ext4  4.9G  583M  4.1G  13% /var

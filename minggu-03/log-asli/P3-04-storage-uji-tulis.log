@@ -1,0 +1,14 @@
+
+$ findmnt /mnt/data 
+TARGET    SOURCE                         FSTYPE OPTIONS
+/mnt/data /dev/mapper/vg_data-lv_storage ext4   rw,relatime
+
+$ df -hT /mnt/data 
+Filesystem                     Type  Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_storage ext4  2.0G  540K  1.8G   1% /mnt/data
+
+$ cat /mnt/data/uji.txt 
+uji LVM Thu Dec 10 06:53:42 PM UTC 2026
+
+$ blkid /dev/vg_data/lv_storage 
+/dev/vg_data/lv_storage: UUID="dcc77047-f29c-4081-8c73-36cfb89a37f1" BLOCK_SIZE="4096" TYPE="ext4"

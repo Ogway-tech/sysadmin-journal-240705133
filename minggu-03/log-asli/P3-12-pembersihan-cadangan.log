@@ -1,0 +1,12 @@
+
+$ du -shx /old_var 
+571M	/old_var
+
+$ rm -r --one-file-system -- /old_var 
+
+$ rmdir /new_var 
+
+$ df -hT / /var 
+Filesystem              Type  Size  Used Avail Use% Mounted on
+/dev/sda2               ext4   25G  3.0G   21G  13% /
+/dev/mapper/vg_data-var ext4  4.9G  583M  4.1G  13% /var

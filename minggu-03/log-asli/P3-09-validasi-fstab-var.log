@@ -1,0 +1,31 @@
+
+$ cp -a /etc/fstab /etc/fstab.praktikum3.bak 
+
+$ cat /etc/fstab 
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/sda2 during curtin installation
+/dev/disk/by-uuid/a8be7ec4-0295-4281-8419-9226c77311d4 / ext4 defaults 0 1
+/dev/mapper/vg_data-var /var ext4 defaults 0 2
+
+$ systemctl daemon-reload 
+
+$ findmnt --verify --verbose 
+/
+   [ ] target exists
+   [ ] source /dev/disk/by-uuid/a8be7ec4-0295-4281-8419-9226c77311d4 exists
+   [ ] FS type is ext4
+/var
+   [ ] target exists
+   [ ] source /dev/mapper/vg_data-var exists
+   [ ] FS type is ext4
+Success, no errors or warnings detected
+
+$ mount -a 
+
+fstab OK; sumber /var sesuai LV vg_data/var.

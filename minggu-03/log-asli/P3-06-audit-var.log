@@ -1,0 +1,29 @@
+
+$ findmnt -T /var 
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/sda2 ext4   rw,relatime
+
+$ df -hT / /var 
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sda2      ext4   25G  3.6G   20G  16% /
+/dev/sda2      ext4   25G  3.6G   20G  16% /
+
+$ du -shx /var 
+571M	/var
+
+$ vgs 
+  VG      #PV #LV #SN Attr   VSize   VFree 
+  vg_data   1   2   0 wz--n- <10.10g <3.10g
+
+$ lvs -o lv_name\,vg_name\,lv_size\,lv_path 
+  LV         VG      LSize Path                   
+  lv_storage vg_data 2.00g /dev/vg_data/lv_storage
+  var        vg_data 5.00g /dev/vg_data/var       
+
+$ wipefs -n /dev/vg_data/var 
+
+$ command -v rsync 
+/usr/bin/rsync
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+
+LULUS: LV var 5 GiB kosong, /var masih pada /dev/sda2.

@@ -1,0 +1,80 @@
+Perintah terekam pada pelaksanaan praktikum minggu 03.
+Tanda $ pada log-asli menunjukkan perintah yang benar-benar dijalankan.
+$ date -Is 
+$ hostnamectl 
+$ lsblk -e 7 -o NAME\,SIZE\,TYPE\,FSTYPE\,MOUNTPOINTS 
+$ pvs 
+$ vgs 
+$ lvs 
+$ pvs -o pv_name\,vg_name\,pv_size\,pv_free 
+$ vgs -o vg_name\,pv_count\,lv_count\,vg_size\,vg_free 
+$ lvs -o lv_name\,vg_name\,lv_size\,devices 
+$ findmnt /mnt/data 
+$ df -hT /mnt/data 
+$ cat /mnt/data/uji.txt 
+$ blkid /dev/vg_data/lv_storage 
+$ lsblk -e 7 
+$ pvdisplay /dev/sdb 
+$ vgdisplay vg_data 
+$ lvdisplay /dev/vg_data/lv_storage 
+$ findmnt -T /var 
+$ df -hT / /var 
+$ du -shx /var 
+$ vgs 
+$ lvs -o lv_name\,vg_name\,lv_size\,lv_path 
+$ wipefs -n /dev/vg_data/var 
+$ command -v rsync 
+$ mkfs.ext4 /dev/vg_data/var 
+$ mkdir /new_var 
+$ mount /dev/vg_data/var /new_var 
+$ rsync -aHAXx --numeric-ids --stats /var/ /new_var/ 
+$ ls -la /new_var 
+$ systemctl stop apt-daily-upgrade.timer apt-daily.timer dpkg-db-backup.timer e2scrub_all.timer fstrim.timer fwupd-refresh.timer logrotate.timer man-db.timer motd-news.timer sysstat-collect.timer sysstat-rotate.timer sysstat-summary.timer systemd-tmpfiles-clean.timer update-notifier-download.timer update-notifier-motd.timer xfs_scrub_all.timer 
+$ systemctl stop apt-daily.service apt-daily-upgrade.service 
+$ systemctl stop cron rsyslog snapd.socket snapd.service fwupd.service chrony.service unattended-upgrades.service 
+$ journalctl --sync 
+$ journalctl --relinquish-var 
+$ rsync -aHAXx --numeric-ids --delete --exclude=/lost+found --stats /var/ /new_var/ 
+$ rsync -aHAXxnic --numeric-ids --delete --exclude=/lost+found /var/ /new_var/ 
+$ mv /var /old_var 
+$ mkdir /var 
+$ mount --bind /new_var /var 
+$ findmnt /var 
+$ df -hT /var 
+$ cp -a /etc/fstab /etc/fstab.praktikum3.bak 
+$ cat /etc/fstab 
+$ systemctl daemon-reload 
+$ findmnt --verify --verbose 
+$ mount -a 
+$ uptime 
+$ findmnt /var 
+$ df -hT / /var 
+$ journalctl -b -n 8 --no-pager 
+$ systemctl --failed --no-pager 
+$ systemctl is-active ssh systemd-journald rsyslog cron snapd 
+$ test -s /var/lib/dpkg/status 
+$ dpkg --audit 
+$ du -shx /old_var 
+$ rm -r --one-file-system -- /old_var 
+$ rmdir /new_var 
+$ df -hT / /var 
+$ systemctl daemon-reload 
+$ findmnt --verify --verbose 
+$ mount -a 
+$ findmnt /mnt/data 
+$ df -hT /mnt/data 
+$ cat /mnt/data/uji.txt 
+$ lvcreate -L 1G -n lv_project vg_data 
+$ mkfs.ext4 /dev/vg_data/lv_project 
+$ mkdir -p /mnt/project 
+$ mount /dev/vg_data/lv_project /mnt/project 
+$ sh -c printf\ \"Bukti\ data\ tetap\ utuh\ saat\ online\ resize\\n\"\ \>\ /mnt/project/bukti-resize.txt 
+$ sha256sum /mnt/project/bukti-resize.txt 
+$ df -hT /mnt/project 
+$ findmnt /mnt/project 
+$ lvresize -r -L 1.5G /dev/vg_data/lv_project 
+$ lvs 
+$ df -hT /mnt/project 
+$ sha256sum -c /home/ubuntu/.local/state/praktikum34/project-checksum.txt 
+$ systemctl daemon-reload 
+$ findmnt --verify 

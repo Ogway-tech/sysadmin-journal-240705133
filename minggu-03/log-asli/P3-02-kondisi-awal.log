@@ -1,0 +1,48 @@
+
+$ date -Is 
+2026-12-10T20:12:50+00:00
+
+$ hostnamectl 
+ Static hostname: ubuntu
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: c04b3c555a6940cb84f9b34f78435834
+         Boot ID: 3849c185a1bd46c3be929c1a0a6e7052
+    Product UUID: 362fdc5e-fb9b-7f43-b275-b5abdd8b427b
+  Virtualization: oracle
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 7.0.0-48-generic
+    Architecture: x86-64
+ Hardware Vendor: innotek GmbH
+  Hardware Model: VirtualBox
+ Hardware Serial: VirtualBox-5edc2f36-9bfb-437f-b275-b5abdd8b427b
+Hardware Version: 1.2
+Firmware Version: VirtualBox
+   Firmware Date: Fri 2006-12-01
+    Firmware Age: 20y 1w 2d
+
+$ lsblk -e 7 -o NAME\,SIZE\,TYPE\,FSTYPE\,MOUNTPOINTS 
+NAME                  SIZE TYPE FSTYPE      MOUNTPOINTS
+sda                    25G disk             
+├─sda1                  1M part             
+└─sda2                 25G part ext4        /
+sdb                  10.1G disk LVM2_member 
+├─vg_data-lv_storage    2G lvm  ext4        /mnt/data
+└─vg_data-var           5G lvm              
+sr0                  1024M rom              
+
+$ pvs 
+  PV         VG      Fmt  Attr PSize   PFree 
+  /dev/sdb   vg_data lvm2 a--  <10.10g <3.10g
+
+$ vgs 
+  VG      #PV #LV #SN Attr   VSize   VFree 
+  vg_data   1   2   0 wz--n- <10.10g <3.10g
+
+$ lvs 
+  LV         VG      Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_storage vg_data -wi-ao---- 2.00g                                                    
+  var        vg_data -wi-a----- 5.00g                                                    
+
+PV, VG, lv_storage 2 GiB sudah dibuat oleh pengguna sebelum sesi ini.
+LV var telah diperbesar pengguna menjadi 5 GiB; belum memiliki filesystem.

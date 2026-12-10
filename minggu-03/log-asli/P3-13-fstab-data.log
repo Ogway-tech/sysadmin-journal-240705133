@@ -1,0 +1,30 @@
+
+$ systemctl daemon-reload 
+
+$ findmnt --verify --verbose 
+/
+   [ ] target exists
+   [ ] source /dev/disk/by-uuid/a8be7ec4-0295-4281-8419-9226c77311d4 exists
+   [ ] FS type is ext4
+/var
+   [ ] target exists
+   [ ] source /dev/mapper/vg_data-var exists
+   [ ] FS type is ext4
+/mnt/data
+   [ ] target exists
+   [ ] source /dev/mapper/vg_data-lv_storage exists
+   [ ] FS type is ext4
+Success, no errors or warnings detected
+
+$ mount -a 
+
+$ findmnt /mnt/data 
+TARGET    SOURCE                         FSTYPE OPTIONS
+/mnt/data /dev/mapper/vg_data-lv_storage ext4   rw,relatime
+
+$ df -hT /mnt/data 
+Filesystem                     Type  Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_storage ext4  2.0G  540K  1.8G   1% /mnt/data
+
+$ cat /mnt/data/uji.txt 
+uji LVM Thu Dec 10 06:53:42 PM UTC 2026

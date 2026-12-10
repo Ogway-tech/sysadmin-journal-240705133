@@ -1,0 +1,36 @@
+
+$ systemctl stop apt-daily-upgrade.timer apt-daily.timer dpkg-db-backup.timer e2scrub_all.timer fstrim.timer fwupd-refresh.timer logrotate.timer man-db.timer motd-news.timer sysstat-collect.timer sysstat-rotate.timer sysstat-summary.timer systemd-tmpfiles-clean.timer update-notifier-download.timer update-notifier-motd.timer xfs_scrub_all.timer 
+
+$ systemctl stop apt-daily.service apt-daily-upgrade.service 
+
+$ systemctl stop cron rsyslog snapd.socket snapd.service fwupd.service chrony.service unattended-upgrades.service 
+Stopping 'rsyslog.service', but its triggering units are still active:
+syslog.socket
+
+$ journalctl --sync 
+
+$ journalctl --relinquish-var 
+
+$ rsync -aHAXx --numeric-ids --delete --exclude=/lost+found --stats /var/ /new_var/ 
+
+Number of files: 4,539 (reg: 4,103, dir: 397, link: 38, special: 1)
+Number of created files: 0
+Number of deleted files: 4 (dir: 4)
+Number of regular files transferred: 13
+Total file size: 720,337,767 bytes
+Total transferred file size: 9,682,397 bytes
+Literal data: 9,682,397 bytes
+Number of 4 KiB logical blocks touched: 2,372
+Matched data: 0 bytes
+File list size: 65,528
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 9,844,930
+Total bytes received: 712
+
+sent 9,844,930 bytes  received 712 bytes  6,563,761.33 bytes/sec
+total size is 720,337,767  speedup is 73.16
+
+$ rsync -aHAXxnic --numeric-ids --delete --exclude=/lost+found /var/ /new_var/ 
+
+Salinan akhir diverifikasi dengan checksum. Layanan penulis data dihentikan sementara.

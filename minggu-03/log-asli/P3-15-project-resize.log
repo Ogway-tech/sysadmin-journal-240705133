@@ -1,0 +1,36 @@
+
+$ findmnt /mnt/project 
+TARGET       SOURCE                         FSTYPE OPTIONS
+/mnt/project /dev/mapper/vg_data-lv_project ext4   rw,relatime
+
+$ lvresize -r -L 1.5G /dev/vg_data/lv_project 
+  File system ext4 found on vg_data/lv_project mounted at /mnt/project.
+  Size of logical volume vg_data/lv_project changed from 1.00 GiB (256 extents) to 1.50 GiB (384 extents).
+  Extending file system ext4 to 1.50 GiB (1610612736 bytes) on vg_data/lv_project...
+resize2fs /dev/vg_data/lv_project
+resize2fs 1.47.2 (1-Jan-2025)
+Filesystem at /dev/vg_data/lv_project is mounted on /mnt/project; on-line resizing required
+old_desc_blocks = 1, new_desc_blocks = 1
+The filesystem on /dev/vg_data/lv_project is now 393216 (4k) blocks long.
+
+resize2fs done
+  Extended file system ext4 on vg_data/lv_project.
+  Logical volume vg_data/lv_project successfully resized.
+
+$ lvs 
+  LV         VG      Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_project vg_data -wi-ao---- 1.50g                                                    
+  lv_storage vg_data -wi-ao---- 2.00g                                                    
+  var        vg_data -wi-ao---- 5.00g                                                    
+
+$ df -hT /mnt/project 
+Filesystem                     Type  Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_project ext4  1.5G  284K  1.4G   1% /mnt/project
+
+$ sha256sum -c /home/ubuntu/.local/state/praktikum34/project-checksum.txt 
+/mnt/project/bukti-resize.txt: OK
+
+$ systemctl daemon-reload 
+
+$ findmnt --verify 
+Success, no errors or warnings detected

@@ -1,0 +1,15 @@
+
+$ pvs -o pv_name\,vg_name\,pv_size\,pv_free 
+  PV         VG      PSize   PFree 
+  /dev/sdb   vg_data <10.10g <3.10g
+
+$ vgs -o vg_name\,pv_count\,lv_count\,vg_size\,vg_free 
+  VG      #PV #LV VSize   VFree 
+  vg_data   1   2 <10.10g <3.10g
+
+$ lvs -o lv_name\,vg_name\,lv_size\,devices 
+  LV         VG      LSize Devices      
+  lv_storage vg_data 2.00g /dev/sdb(0)  
+  var        vg_data 5.00g /dev/sdb(512)
+
+Verifikasi konfigurasi yang sudah ada; pvcreate/vgcreate tidak diulang.
