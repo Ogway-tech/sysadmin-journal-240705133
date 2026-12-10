@@ -1,0 +1,193 @@
+ minggu-04/PETUNJUK-BUKTI.md                                               |  56 ++++++++++++++++++++++++++++
+ minggu-04/bukti-jaringan.txt                                              |  32 ++++++++++++++++
+ minggu-04/command-log.txt                                                 |  67 ++++++++++++++++++++++++++++++++++
+ minggu-04/decision-log.md                                                 |  34 +++++++++++++++++
+ minggu-04/langkah-pelaksanaan.sh                                          | 135 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ minggu-04/log-asli/P4-01-adapter-hostonly.log                             |  21 +++++++++++
+ minggu-04/log-asli/P4-02-antarmuka-awal.log                               |  13 +++++++
+ minggu-04/log-asli/P4-03-routing-dns.log                                  |  26 +++++++++++++
+ minggu-04/log-asli/P4-04-konektivitas.log                                 |  30 +++++++++++++++
+ minggu-04/log-asli/P4-05-listening-sockets.log                            |  13 +++++++
+ minggu-04/log-asli/P4-06-net-tools.log                                    |   6 +++
+ minggu-04/log-asli/P4-07-ip-sementara.log                                 |  18 +++++++++
+ minggu-04/log-asli/P4-08-ping-windows-ip-sementara.log                    |  11 ++++++
+ minggu-04/log-asli/P4-09-ssh-hostonly-sementara.log                       |   7 ++++
+ minggu-04/log-asli/P4-10-reboot-imperatif.log                             |   4 ++
+ minggu-04/log-asli/P4-10b-setelah-reboot-imperatif.log                    |  10 +++++
+ minggu-04/log-asli/P4-11-netplan-awal.log                                 |  16 ++++++++
+ minggu-04/log-asli/P4-12-13-netplan-hostonly.log                          |   9 +++++
+ minggu-04/log-asli/P4-12-berkas-netplan.log                               |   8 ++++
+ minggu-04/log-asli/P4-14-izin-netplan.log                                 |   7 ++++
+ minggu-04/log-asli/P4-15-netplan-try.log                                  |  13 +++++++
+ minggu-04/log-asli/P4-16-verifikasi-ip-permanen.log                       |  21 +++++++++++
+ minggu-04/log-asli/P4-16b-verifikasi-ip-permanen.log                      |  27 ++++++++++++++
+ minggu-04/log-asli/P4-17a-uji-host-ip-permanen.log                        |  19 ++++++++++
+ minggu-04/log-asli/P4-17b-verifikasi-setelah-reboot.log                   |  20 ++++++++++
+ minggu-04/log-asli/P4-18-http-server.log                                  |  17 +++++++++
+ minggu-04/log-asli/P4-19-http-dari-windows.log                            |  12 ++++++
+ minggu-04/log-asli/P4-20-nft-table-chain.log                              |  16 ++++++++
+ minggu-04/log-asli/P4-21-nft-drop-8080.log                                |  11 ++++++
+ minggu-04/log-asli/P4-22-http-terblokir.log                               |   6 +++
+ minggu-04/log-asli/P4-22c-drop-ulang-untuk-browser.log                    |   8 ++++
+ minggu-04/log-asli/P4-22d-counter-drop-browser.log                        |   8 ++++
+ minggu-04/log-asli/P4-23-handle-aturan.log                                |   9 +++++
+ minggu-04/log-asli/P4-24-hapus-drop.log                                   |  10 +++++
+ minggu-04/log-asli/P4-24b-http-pulih.log                                  |  12 ++++++
+ minggu-04/log-asli/P4-24c-pulihkan-drop-ulangan.log                       |  10 +++++
+ minggu-04/log-asli/P4-25a-hole-mismatch.log                               |   6 +++
+ minggu-04/log-asli/P4-25b-hostonly-tetap-berhasil.log                     |  12 ++++++
+ minggu-04/log-asli/P4-25c-listener-dan-firewall.log                       |   8 ++++
+ minggu-04/log-asli/P4-25d-forwarding-dipulihkan.log                       |  12 ++++++
+ minggu-04/log-asli/P4-26a-drop-icmp.log                                   |  11 ++++++
+ minggu-04/log-asli/P4-26b-ping-windows-terblokir.log                      |   9 +++++
+ minggu-04/log-asli/P4-27a-hapus-drop-icmp.log                             |  10 +++++
+ minggu-04/log-asli/P4-27b-ping-windows-pulih.log                          |  11 ++++++
+ minggu-04/log-asli/P4-28-iptables-backend-nft.log                         |  24 ++++++++++++
+ minggu-04/log-asli/P4-28b-http-terblokir-iptables.log                     |   6 +++
+ minggu-04/log-asli/P4-29-hapus-rule-iptables.log                          |   6 +++
+ minggu-04/log-asli/P4-29b-http-pulih-iptables.log                         |  12 ++++++
+ minggu-04/log-asli/P4-30-bersih-firewall-http.log                         |  22 +++++++++++
+ minggu-04/log-asli/P4-31a-pengumpulan-bukti.log                           |   5 +++
+ minggu-04/log-asli/P4-31b-verifikasi-akhir.log                            |  23 ++++++++++++
+ minggu-04/log-asli/P4-32a-decision-log.log                                |  34 +++++++++++++++++
+ minggu-04/screenshots/01-adapter-hostonly-virtualbox.png                  | Bin 0 -> 14899 bytes
+ minggu-04/screenshots/02-antarmuka-nat-dan-hostonly.png                   | Bin 0 -> 12063 bytes
+ minggu-04/screenshots/03-routing-dan-dns.png                              | Bin 0 -> 17340 bytes
+ minggu-04/screenshots/04-ping-gateway-internet-tracepath.png              | Bin 0 -> 17782 bytes
+ minggu-04/screenshots/05-listening-sockets.png                            | Bin 0 -> 18117 bytes
+ minggu-04/screenshots/06-ifconfig-netstat.png                             | Bin 0 -> 8655 bytes
+ minggu-04/screenshots/07-ip-sementara-hostonly.png                        | Bin 0 -> 15568 bytes
+ minggu-04/screenshots/08-ping-dari-windows-ke-ip-sementara.png            | Bin 0 -> 11527 bytes
+ minggu-04/screenshots/09-ssh-langsung-hostonly.png                        | Bin 0 -> 10329 bytes
+ minggu-04/screenshots/10a-reboot-uji-ip-sementara.png                     | Bin 0 -> 9357 bytes
+ minggu-04/screenshots/10b-ip-sementara-hilang-setelah-reboot.png          | Bin 0 -> 10617 bytes
+ minggu-04/screenshots/11-netplan-bawaan.png                               | Bin 0 -> 10588 bytes
+ minggu-04/screenshots/12-13-isi-netplan-hostonly.png                      | Bin 0 -> 8249 bytes
+ minggu-04/screenshots/12-berkas-netplan-hostonly-dibuat.png               | Bin 0 -> 8459 bytes
+ minggu-04/screenshots/14-permission-600-netplan.png                       | Bin 0 -> 8546 bytes
+ minggu-04/screenshots/15-netplan-try-diterima.png                         | Bin 0 -> 9928 bytes
+ minggu-04/screenshots/16-ip-permanen-dan-routing.png                      | Bin 0 -> 18694 bytes
+ minggu-04/screenshots/17a-ping-ssh-ip-permanen.png                        | Bin 0 -> 15046 bytes
+ minggu-04/screenshots/17b-ip-permanen-bertahan-setelah-reboot.png         | Bin 0 -> 18185 bytes
+ minggu-04/screenshots/18-server-http-port-8080.png                        | Bin 0 -> 13874 bytes
+ minggu-04/screenshots/19a-http-dari-windows-berhasil.png                  | Bin 0 -> 9576 bytes
+ minggu-04/screenshots/19b-http-berhasil-di-browser.png                    | Bin 0 -> 75978 bytes
+ minggu-04/screenshots/20-tabel-chain-nftables.png                         | Bin 0 -> 10821 bytes
+ minggu-04/screenshots/21-drop-port-8080.png                               | Bin 0 -> 10031 bytes
+ minggu-04/screenshots/22a-http-gagal-saat-drop.png                        | Bin 0 -> 9248 bytes
+ minggu-04/screenshots/22b-counter-paket-port-8080-diblokir.png            | Bin 0 -> 9846 bytes
+ minggu-04/screenshots/23-handle-aturan-drop.png                           | Bin 0 -> 9467 bytes
+ minggu-04/screenshots/24a-hapus-drop-berdasarkan-handle.png               | Bin 0 -> 9457 bytes
+ minggu-04/screenshots/24b-http-kembali-berhasil.png                       | Bin 0 -> 9760 bytes
+ minggu-04/screenshots/25a-hole-mismatch-tanpa-port-forwarding.png         | Bin 0 -> 9150 bytes
+ minggu-04/screenshots/25b-hostonly-berhasil-saat-nat-tanpa-forwarding.png | Bin 0 -> 9703 bytes
+ minggu-04/screenshots/25c-browser-hole-mismatch.png                       | Bin 0 -> 49957 bytes
+ minggu-04/screenshots/26-ping-dari-windows-diblokir.png                   | Bin 0 -> 9319 bytes
+ minggu-04/screenshots/27a-hapus-aturan-drop-icmp.png                      | Bin 0 -> 9312 bytes
+ minggu-04/screenshots/27b-ping-kembali-berhasil.png                       | Bin 0 -> 11428 bytes
+ minggu-04/screenshots/28-iptables-dan-backend-nftables.png                | Bin 0 -> 13815 bytes
+ minggu-04/screenshots/28b-http-terblokir-iptables.png                     | Bin 0 -> 9127 bytes
+ minggu-04/screenshots/29-hapus-aturan-iptables.png                        | Bin 0 -> 8713 bytes
+ minggu-04/screenshots/30-firewall-bersih-server-dihentikan.png            | Bin 0 -> 16175 bytes
+ minggu-04/screenshots/31a-folder-bukti-jaringan.png                       | Bin 0 -> 9126 bytes
+ minggu-04/screenshots/31b-verifikasi-akhir-jaringan-dan-lvm.png           | Bin 0 -> 19030 bytes
+ minggu-04/screenshots/32a-decision-log-jaringan.png                       | Bin 0 -> 32427 bytes
+ minggu-04/screenshots/32b-decision-log-firewall.png                       | Bin 0 -> 22844 bytes
+ 95 files changed, 953 insertions(+)
+[main b53d501] Minggu 4: jaringan Netplan + firewall nft + decision log
+ 95 files changed, 953 insertions(+)
+ create mode 100644 minggu-04/PETUNJUK-BUKTI.md
+ create mode 100644 minggu-04/bukti-jaringan.txt
+ create mode 100644 minggu-04/command-log.txt
+ create mode 100644 minggu-04/decision-log.md
+ create mode 100644 minggu-04/langkah-pelaksanaan.sh
+ create mode 100644 minggu-04/log-asli/P4-01-adapter-hostonly.log
+ create mode 100644 minggu-04/log-asli/P4-02-antarmuka-awal.log
+ create mode 100644 minggu-04/log-asli/P4-03-routing-dns.log
+ create mode 100644 minggu-04/log-asli/P4-04-konektivitas.log
+ create mode 100644 minggu-04/log-asli/P4-05-listening-sockets.log
+ create mode 100644 minggu-04/log-asli/P4-06-net-tools.log
+ create mode 100644 minggu-04/log-asli/P4-07-ip-sementara.log
+ create mode 100644 minggu-04/log-asli/P4-08-ping-windows-ip-sementara.log
+ create mode 100644 minggu-04/log-asli/P4-09-ssh-hostonly-sementara.log
+ create mode 100644 minggu-04/log-asli/P4-10-reboot-imperatif.log
+ create mode 100644 minggu-04/log-asli/P4-10b-setelah-reboot-imperatif.log
+ create mode 100644 minggu-04/log-asli/P4-11-netplan-awal.log
+ create mode 100644 minggu-04/log-asli/P4-12-13-netplan-hostonly.log
+ create mode 100644 minggu-04/log-asli/P4-12-berkas-netplan.log
+ create mode 100644 minggu-04/log-asli/P4-14-izin-netplan.log
+ create mode 100644 minggu-04/log-asli/P4-15-netplan-try.log
+ create mode 100644 minggu-04/log-asli/P4-16-verifikasi-ip-permanen.log
+ create mode 100644 minggu-04/log-asli/P4-16b-verifikasi-ip-permanen.log
+ create mode 100644 minggu-04/log-asli/P4-17a-uji-host-ip-permanen.log
+ create mode 100644 minggu-04/log-asli/P4-17b-verifikasi-setelah-reboot.log
+ create mode 100644 minggu-04/log-asli/P4-18-http-server.log
+ create mode 100644 minggu-04/log-asli/P4-19-http-dari-windows.log
+ create mode 100644 minggu-04/log-asli/P4-20-nft-table-chain.log
+ create mode 100644 minggu-04/log-asli/P4-21-nft-drop-8080.log
+ create mode 100644 minggu-04/log-asli/P4-22-http-terblokir.log
+ create mode 100644 minggu-04/log-asli/P4-22c-drop-ulang-untuk-browser.log
+ create mode 100644 minggu-04/log-asli/P4-22d-counter-drop-browser.log
+ create mode 100644 minggu-04/log-asli/P4-23-handle-aturan.log
+ create mode 100644 minggu-04/log-asli/P4-24-hapus-drop.log
+ create mode 100644 minggu-04/log-asli/P4-24b-http-pulih.log
+ create mode 100644 minggu-04/log-asli/P4-24c-pulihkan-drop-ulangan.log
+ create mode 100644 minggu-04/log-asli/P4-25a-hole-mismatch.log
+ create mode 100644 minggu-04/log-asli/P4-25b-hostonly-tetap-berhasil.log
+ create mode 100644 minggu-04/log-asli/P4-25c-listener-dan-firewall.log
+ create mode 100644 minggu-04/log-asli/P4-25d-forwarding-dipulihkan.log
+ create mode 100644 minggu-04/log-asli/P4-26a-drop-icmp.log
+ create mode 100644 minggu-04/log-asli/P4-26b-ping-windows-terblokir.log
+ create mode 100644 minggu-04/log-asli/P4-27a-hapus-drop-icmp.log
+ create mode 100644 minggu-04/log-asli/P4-27b-ping-windows-pulih.log
+ create mode 100644 minggu-04/log-asli/P4-28-iptables-backend-nft.log
+ create mode 100644 minggu-04/log-asli/P4-28b-http-terblokir-iptables.log
+ create mode 100644 minggu-04/log-asli/P4-29-hapus-rule-iptables.log
+ create mode 100644 minggu-04/log-asli/P4-29b-http-pulih-iptables.log
+ create mode 100644 minggu-04/log-asli/P4-30-bersih-firewall-http.log
+ create mode 100644 minggu-04/log-asli/P4-31a-pengumpulan-bukti.log
+ create mode 100644 minggu-04/log-asli/P4-31b-verifikasi-akhir.log
+ create mode 100644 minggu-04/log-asli/P4-32a-decision-log.log
+ create mode 100644 minggu-04/screenshots/01-adapter-hostonly-virtualbox.png
+ create mode 100644 minggu-04/screenshots/02-antarmuka-nat-dan-hostonly.png
+ create mode 100644 minggu-04/screenshots/03-routing-dan-dns.png
+ create mode 100644 minggu-04/screenshots/04-ping-gateway-internet-tracepath.png
+ create mode 100644 minggu-04/screenshots/05-listening-sockets.png
+ create mode 100644 minggu-04/screenshots/06-ifconfig-netstat.png
+ create mode 100644 minggu-04/screenshots/07-ip-sementara-hostonly.png
+ create mode 100644 minggu-04/screenshots/08-ping-dari-windows-ke-ip-sementara.png
+ create mode 100644 minggu-04/screenshots/09-ssh-langsung-hostonly.png
+ create mode 100644 minggu-04/screenshots/10a-reboot-uji-ip-sementara.png
+ create mode 100644 minggu-04/screenshots/10b-ip-sementara-hilang-setelah-reboot.png
+ create mode 100644 minggu-04/screenshots/11-netplan-bawaan.png
+ create mode 100644 minggu-04/screenshots/12-13-isi-netplan-hostonly.png
+ create mode 100644 minggu-04/screenshots/12-berkas-netplan-hostonly-dibuat.png
+ create mode 100644 minggu-04/screenshots/14-permission-600-netplan.png
+ create mode 100644 minggu-04/screenshots/15-netplan-try-diterima.png
+ create mode 100644 minggu-04/screenshots/16-ip-permanen-dan-routing.png
+ create mode 100644 minggu-04/screenshots/17a-ping-ssh-ip-permanen.png
+ create mode 100644 minggu-04/screenshots/17b-ip-permanen-bertahan-setelah-reboot.png
+ create mode 100644 minggu-04/screenshots/18-server-http-port-8080.png
+ create mode 100644 minggu-04/screenshots/19a-http-dari-windows-berhasil.png
+ create mode 100644 minggu-04/screenshots/19b-http-berhasil-di-browser.png
+ create mode 100644 minggu-04/screenshots/20-tabel-chain-nftables.png
+ create mode 100644 minggu-04/screenshots/21-drop-port-8080.png
+ create mode 100644 minggu-04/screenshots/22a-http-gagal-saat-drop.png
+ create mode 100644 minggu-04/screenshots/22b-counter-paket-port-8080-diblokir.png
+ create mode 100644 minggu-04/screenshots/23-handle-aturan-drop.png
+ create mode 100644 minggu-04/screenshots/24a-hapus-drop-berdasarkan-handle.png
+ create mode 100644 minggu-04/screenshots/24b-http-kembali-berhasil.png
+ create mode 100644 minggu-04/screenshots/25a-hole-mismatch-tanpa-port-forwarding.png
+ create mode 100644 minggu-04/screenshots/25b-hostonly-berhasil-saat-nat-tanpa-forwarding.png
+ create mode 100644 minggu-04/screenshots/25c-browser-hole-mismatch.png
+ create mode 100644 minggu-04/screenshots/26-ping-dari-windows-diblokir.png
+ create mode 100644 minggu-04/screenshots/27a-hapus-aturan-drop-icmp.png
+ create mode 100644 minggu-04/screenshots/27b-ping-kembali-berhasil.png
+ create mode 100644 minggu-04/screenshots/28-iptables-dan-backend-nftables.png
+ create mode 100644 minggu-04/screenshots/28b-http-terblokir-iptables.png
+ create mode 100644 minggu-04/screenshots/29-hapus-aturan-iptables.png
+ create mode 100644 minggu-04/screenshots/30-firewall-bersih-server-dihentikan.png
+ create mode 100644 minggu-04/screenshots/31a-folder-bukti-jaringan.png
+ create mode 100644 minggu-04/screenshots/31b-verifikasi-akhir-jaringan-dan-lvm.png
+ create mode 100644 minggu-04/screenshots/32a-decision-log-jaringan.png
+ create mode 100644 minggu-04/screenshots/32b-decision-log-firewall.png

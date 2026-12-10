@@ -1,0 +1,67 @@
+ minggu-03/bukti-lvm.txt                                              |   6 +--
+ minggu-03/command-log.txt                                            |  11 +++---
+ minggu-03/decision-log.md                                            |   2 +
+ minggu-03/langkah-pelaksanaan.sh                                     | 156 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ minggu-03/log-asli/P3-01-storage-virtualbox.log                      |  23 +++++++++++
+ minggu-03/log-asli/P3-16-dokumentasi-dan-commit.log                  |  45 +++++++++++++++++++++
+ minggu-03/log-asli/P3-16a-pengumpulan-bukti.log                      |   5 +++
+ minggu-03/log-asli/P3-16b-decision-log.log                           |  29 ++++++++++++++
+ minggu-03/log-asli/P3-17-git-push.log                                |   4 ++
+ minggu-03/log-asli/P3-18b-mount-bertahan.log                         |  11 ++++++
+ minggu-03/screenshots/01-konfigurasi-disk-virtualbox.png             | Bin 0 -> 59378 bytes
+ minggu-03/screenshots/02-kondisi-awal-disk-dan-lvm.png               | Bin 0 -> 19774 bytes
+ minggu-03/screenshots/03-verifikasi-pv-vg-yang-sudah-dibuat.png      | Bin 0 -> 12073 bytes
+ minggu-03/screenshots/04-mount-data-dan-uji-tulis.png                | Bin 0 -> 12200 bytes
+ minggu-03/screenshots/05a-detail-physical-volume.png                 | Bin 0 -> 13756 bytes
+ minggu-03/screenshots/05b-detail-volume-group.png                    | Bin 0 -> 11958 bytes
+ minggu-03/screenshots/05c-detail-logical-volume.png                  | Bin 0 -> 11445 bytes
+ minggu-03/screenshots/06-audit-var-dan-lv-5GiB.png                   | Bin 0 -> 14728 bytes
+ minggu-03/screenshots/07a-format-ext4-dan-rsync.png                  | Bin 0 -> 20785 bytes
+ minggu-03/screenshots/07b-hasil-salin-var.png                        | Bin 0 -> 17360 bytes
+ minggu-03/screenshots/07c-salin-akhir-dan-verifikasi-checksum.png    | Bin 0 -> 23018 bytes
+ minggu-03/screenshots/08-pengalihan-var-bind-mount.png               | Bin 0 -> 9891 bytes
+ minggu-03/screenshots/09-validasi-fstab-sebelum-reboot.png           | Bin 0 -> 17494 bytes
+ minggu-03/screenshots/10-reboot-uji-fstab.png                        | Bin 0 -> 6645 bytes
+ minggu-03/screenshots/11-verifikasi-var-setelah-reboot.png           | Bin 0 -> 32642 bytes
+ minggu-03/screenshots/12-pembersihan-cadangan-setelah-verifikasi.png | Bin 0 -> 9593 bytes
+ minggu-03/screenshots/13-mount-permanen-data.png                     | Bin 0 -> 15340 bytes
+ minggu-03/screenshots/14-lv-project-1GiB.png                         | Bin 0 -> 17979 bytes
+ minggu-03/screenshots/15-online-resize-1.5GiB.png                    | Bin 0 -> 21963 bytes
+ minggu-03/screenshots/16-dokumentasi-dan-commit.png                  | Bin 0 -> 29947 bytes
+ minggu-03/screenshots/16b-decision-log.png                           | Bin 0 -> 31026 bytes
+ minggu-03/screenshots/17-git-push-berhasil.png                       | Bin 0 -> 9048 bytes
+ minggu-03/screenshots/18-repositori-github-minggu-03.png             | Bin 0 -> 85236 bytes
+ minggu-03/screenshots/18b-lvm-bertahan-setelah-reboot-lanjutan.png   | Bin 0 -> 10604 bytes
+ 34 files changed, 284 insertions(+), 8 deletions(-)
+[main 5f5a03c] Minggu 3: lengkapi screenshot dan log verifikasi
+ 34 files changed, 284 insertions(+), 8 deletions(-)
+ create mode 100644 minggu-03/langkah-pelaksanaan.sh
+ create mode 100644 minggu-03/log-asli/P3-01-storage-virtualbox.log
+ create mode 100644 minggu-03/log-asli/P3-16-dokumentasi-dan-commit.log
+ create mode 100644 minggu-03/log-asli/P3-16b-decision-log.log
+ create mode 100644 minggu-03/log-asli/P3-17-git-push.log
+ create mode 100644 minggu-03/log-asli/P3-18b-mount-bertahan.log
+ create mode 100644 minggu-03/screenshots/01-konfigurasi-disk-virtualbox.png
+ create mode 100644 minggu-03/screenshots/02-kondisi-awal-disk-dan-lvm.png
+ create mode 100644 minggu-03/screenshots/03-verifikasi-pv-vg-yang-sudah-dibuat.png
+ create mode 100644 minggu-03/screenshots/04-mount-data-dan-uji-tulis.png
+ create mode 100644 minggu-03/screenshots/05a-detail-physical-volume.png
+ create mode 100644 minggu-03/screenshots/05b-detail-volume-group.png
+ create mode 100644 minggu-03/screenshots/05c-detail-logical-volume.png
+ create mode 100644 minggu-03/screenshots/06-audit-var-dan-lv-5GiB.png
+ create mode 100644 minggu-03/screenshots/07a-format-ext4-dan-rsync.png
+ create mode 100644 minggu-03/screenshots/07b-hasil-salin-var.png
+ create mode 100644 minggu-03/screenshots/07c-salin-akhir-dan-verifikasi-checksum.png
+ create mode 100644 minggu-03/screenshots/08-pengalihan-var-bind-mount.png
+ create mode 100644 minggu-03/screenshots/09-validasi-fstab-sebelum-reboot.png
+ create mode 100644 minggu-03/screenshots/10-reboot-uji-fstab.png
+ create mode 100644 minggu-03/screenshots/11-verifikasi-var-setelah-reboot.png
+ create mode 100644 minggu-03/screenshots/12-pembersihan-cadangan-setelah-verifikasi.png
+ create mode 100644 minggu-03/screenshots/13-mount-permanen-data.png
+ create mode 100644 minggu-03/screenshots/14-lv-project-1GiB.png
+ create mode 100644 minggu-03/screenshots/15-online-resize-1.5GiB.png
+ create mode 100644 minggu-03/screenshots/16-dokumentasi-dan-commit.png
+ create mode 100644 minggu-03/screenshots/16b-decision-log.png
+ create mode 100644 minggu-03/screenshots/17-git-push-berhasil.png
+ create mode 100644 minggu-03/screenshots/18-repositori-github-minggu-03.png
+ create mode 100644 minggu-03/screenshots/18b-lvm-bertahan-setelah-reboot-lanjutan.png
