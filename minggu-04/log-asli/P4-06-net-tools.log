@@ -1,6 +1,0 @@
-
-$ ifconfig
-/home/ubuntu/.local/state/praktikum34/praktikum4.sh: line 29: ifconfig: command not found
-
-$ netstat -tulpn
-/home/ubuntu/.local/state/praktikum34/praktikum4.sh: line 31: netstat: command not found
