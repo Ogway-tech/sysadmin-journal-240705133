@@ -1,0 +1,98 @@
+NIM: 240705133  Digit: 3  Kata: katalog
+Thu Dec 17 07:37:13 PM UTC 2026
+
+== STORAGE ==
+  LV         VG      Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert CTime                     
+  lv_katalog vg_data -wi-ao---- 1.50g                                                     2026-12-17 18:31:34 +0000 
+  lv_project vg_data -wi-ao---- 1.50g                                                     2026-12-10 20:45:55 +0000 
+  lv_riset   vg_data -wi-ao---- 1.50g                                                     2026-12-17 15:49:18 +0000 
+  lv_storage vg_data -wi-ao---- 2.00g                                                     2026-12-10 18:50:49 +0000 
+  var        vg_data -wi-ao---- 5.00g                                                     2026-12-10 18:59:34 +0000 
+TARGET       SOURCE                         FSTYPE OPTIONS
+/srv/katalog /dev/mapper/vg_data-lv_katalog ext4   rw,relatime
+Filesystem                      Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_katalog  1.5G  300K  1.4G   1% /srv/katalog
+/dev/mapper/vg_data-lv_project /mnt/project ext4 defaults 0 2
+/dev/mapper/vg_data-lv_riset /srv/riset ext4 defaults 0 2
+/dev/mapper/vg_data-lv_katalog /srv/katalog ext4 defaults 0 2
+/dev/mapper/vg_data-lv_katalog /srv/katalog ext4 defaults 0 2
+/
+   [ ] target exists
+   [ ] source /dev/disk/by-uuid/a8be7ec4-0295-4281-8419-9226c77311d4 exists
+   [ ] FS type is ext4
+/var
+   [ ] target exists
+   [ ] source /dev/mapper/vg_data-var exists
+   [ ] FS type is ext4
+/mnt/data
+   [ ] target exists
+   [ ] source /dev/mapper/vg_data-lv_storage exists
+   [ ] FS type is ext4
+/mnt/project
+   [ ] target exists
+   [ ] source /dev/mapper/vg_data-lv_project exists
+   [ ] FS type is ext4
+/srv/riset
+   [ ] target exists
+   [ ] source /dev/mapper/vg_data-lv_riset exists
+   [ ] FS type is ext4
+/srv/katalog
+   [ ] target exists
+   [ ] source /dev/mapper/vg_data-lv_katalog exists
+   [ ] FS type is ext4
+   [W] your fstab has been modified, but systemd still uses the old version;
+       use 'systemctl daemon-reload' to reload
+
+== PERMISSION ==
+drwxrws--- 2 root dosen      4096 Dec 17 18:49 /srv/katalog/dosen-only
+drwx------ 2 root root      16384 Dec 17 18:32 /srv/katalog/lost+found
+drwxrwsr-x 2 root dosen      4096 Dec 17 19:08 /srv/katalog/publik
+drwxrws--T 2 root mahasiswa  4096 Dec 17 18:52 /srv/katalog/tugas
+dosen:x:1008:dosen1,dosen2
+mahasiswa:x:1009:mhs1,mhs2
+uid=1005(dosen1) gid=1010(dosen1) groups=1010(dosen1),1008(dosen)
+uid=1006(dosen2) gid=1011(dosen2) groups=1011(dosen2),1008(dosen)
+uid=1007(mhs1) gid=1012(mhs1) groups=1012(mhs1),1009(mahasiswa)
+uid=1008(mhs2) gid=1013(mhs2) groups=1013(mhs2),1009(mahasiswa)
+
+== JARINGAN ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe20:d833/64 fe80::a00:27ff:fe20:d833/64 
+enp0s8           UP             192.168.56.10/24 192.168.56.33/24 fe80::a00:27ff:fef3:c275/64 
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+172.16.3.0/24 via 192.168.56.1 dev enp0s8 proto static 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+192.168.100.1 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+network:
+  version: 2
+  ethernets:
+    enp0s8:
+      dhcp4: false
+      addresses:
+        - 192.168.56.33/24
+      routes:
+        - to: 172.16.3.0/24
+          via: 192.168.56.1
+
+== FIREWALL ==
+table inet filter { # handle 1
+	chain input { # handle 1
+		type filter hook input priority filter; policy accept;
+		tcp dport 22 accept # handle 2
+		ip saddr 192.168.56.1 tcp dport 8093 accept # handle 3
+		tcp dport 8093 drop # handle 4
+	}
+}
+Netid State  Recv-Q Send-Q    Local Address:Port Peer Address:PortProcess                                                 
+udp   UNCONN 0      0            127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=477,fd=18))              
+udp   UNCONN 0      0         127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=477,fd=16))              
+udp   UNCONN 0      0      10.0.2.15%enp0s3:68        0.0.0.0:*    users:(("systemd-network",pid=828,fd=36))              
+udp   UNCONN 0      0             127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1093,fd=4))                      
+udp   UNCONN 0      0                 [::1]:323          [::]:*    users:(("chronyd",pid=1093,fd=5))                      
+tcp   LISTEN 0      4096      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=477,fd=17))              
+tcp   LISTEN 0      4096            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1059,fd=3),("systemd",pid=1,fd=105))
+tcp   LISTEN 0      4096         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=477,fd=19))              
+tcp   LISTEN 0      5               0.0.0.0:8093      0.0.0.0:*    users:(("python3",pid=1775,fd=3))                      
+tcp   LISTEN 0      4096               [::]:22           [::]:*    users:(("sshd",pid=1059,fd=4),("systemd",pid=1,fd=106))
